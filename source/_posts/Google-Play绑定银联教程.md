@@ -24,21 +24,21 @@ tags:
 
 > 1.使用Android手机打开Google Play的设置，并点击**付款和订阅**
 
-<img src="/source/images/posts/google-play/1.jpg"  width="100">
+<img src="/images/posts/google-play/1.jpg"  width="100">
 
 > 2.点击**支付方式**
 
-<img src="/source/images/posts/google-play/2.jpg"  width="100">
+<img src="/images/posts/google-play/2.jpg"  width="100">
 
 > 3.点击**添加信用卡或借记卡**
 
-<img src="/source/images/posts/google-play/3.jpg"  width="100">
+<img src="/images/posts/google-play/3.jpg"  width="100">
 
 > 4.输入卡号，绑定自己的银联卡即可，点击 **?** 可以查看支持的银行机构
 
 <div style="display: flex; gap: 15px;">
-  <img src="/source/images/posts/google-play/4-1.jpg"  width="100">
-  <img src="/source/images/posts/google-play/4-2.jpg"  width="100">
+  <img src="/images/posts/google-play/4-1.jpg"  width="100">
+  <img src="/images/posts/google-play/4-2.jpg"  width="100">
 </div>
 
 ## 三、验证环节
@@ -47,21 +47,21 @@ tags:
 
 > 1.打开Google（iPhone/Android下载都可以！**不是Chrome，也不是Google play！**），点击头像进入**个人信息**
 
-<img src="/source/images/posts/google-play/5.jpg"  width="100">
+<img src="/images/posts/google-play/5.jpg"  width="100">
 
 > 2.点击**其他地址**
 
-<img src="/source/images/posts/google-play/6.jpg"  width="100">
+<img src="/images/posts/google-play/6.jpg"  width="100">
 
 > 3.显示**法定地址**为新加坡，正确
 
-<img src="/source/images/posts/google-play/7.jpg"  width="100">
+<img src="/images/posts/google-play/7.jpg"  width="100">
 
 #### 验证Google Play和Google Pay是否正常隔离
 
 > 1.回到Google首页点击右上角⚙️进入设置
 
-<img src="/source/images/posts/google-play/8.jpg"  width="100">
+<img src="/images/posts/google-play/8.jpg"  width="100">
 
 > 2.**自动填充和密码**这里面的东西就是Google Pay，分别打开支付方式和地址可以查看
 
@@ -70,8 +70,8 @@ tags:
 > 3.全部为空，证明Google Pay跟Google Play完全隔离
 
 <div>
-<img src="/source/images/posts/google-play/9.jpg"  width="100">
-<img src="/source/images/posts/google-play/10.jpg"  width="100">
+<img src="/images/posts/google-play/9.jpg"  width="100">
+<img src="/images/posts/google-play/10.jpg"  width="100">
 </div>
 
 ## 四、备注
