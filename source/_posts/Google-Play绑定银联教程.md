@@ -1,6 +1,6 @@
 ---
 title: Google Play绑定银联教程
-date: 2026-12-19 06:01:06
+date: 2026-12-19 02:04:06
 collection:
 collection_order:
 categories:
@@ -36,10 +36,7 @@ tags:
 
 > 4.输入卡号，绑定自己的银联卡即可，点击 **?** 可以查看支持的银行机构
 
-<div style="display: flex; gap: 15px;">
-  <img src="/images/posts/google-play/4-1.jpg"  width="100">
-  <img src="/images/posts/google-play/4-2.jpg"  width="100">
-</div>
+<img src="/images/posts/google-play/4.jpg"  width="100">
 
 ## 三、验证环节
 
