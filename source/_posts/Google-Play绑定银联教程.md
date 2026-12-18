@@ -58,11 +58,11 @@ tags:
 
 > 1.回到Google首页点击右上角⚙️进入设置
 
-<img src="/images/posts/google-play/8.jpg"  width="150">
+<img src="/images/posts/google-play/5.jpg"  width="150">
 
 > 2.**自动填充和密码**这里面的东西就是Google Pay，分别打开支付方式和地址可以查看
 
-
+<img src="/images/posts/google-play/8.jpg"  width="150">
 
 > 3.全部为空，证明Google Pay跟Google Play完全隔离
 
