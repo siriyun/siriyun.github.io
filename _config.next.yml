@@ -1,0 +1,89 @@
+# Override NexT defaults. Reference: next-theme/theme-next-docs
+scheme: Gemini
+darkmode: true
+custom_file_path:
+  variable: source/_data/variables.styl
+  footer: source/_data/footer.njk
+  style: source/_data/styles.styl
+  postBodyEnd: source/_data/collection.njk
+
+menu:
+  home: / || fa fa-bell
+  合集: /collections/ || fa fa-layer-group
+  categories: /categories/ || fa fa-book
+  tags: /tags/ || fa fa-flask
+  archives: /archives/ || fa fa-archive
+menu_settings:
+  icons: true
+  badges: true
+sidebar:
+  position: left
+  display: post
+  padding: 18
+  offset: 12
+avatar:
+  url: /images/profile/avatar.png
+  rounded: true
+social:
+  GitHub: https://github.com/siriyun || fab fa-github
+social_icons:
+  enable: true
+  icons_only: true
+  transition: true
+toc:
+  wrap: true
+footer:
+  icon:
+    name: fa fa-heart
+    animated: true
+    color: "#808080"
+post_meta:
+  updated_at:
+    enable: false
+post_edit:
+  enable: true
+  url: https://github.com/siriyun/siriyun.github.io/edit/main/source/
+mobile_layout_economy: true
+codeblock:
+  theme:
+    light: default
+    dark: stackoverflow-dark
+  copy_button:
+    enable: true
+    style: default
+back2top:
+  enable: true
+  sidebar: false
+  scrollpercent: true
+github_banner:
+  enable: true
+  permalink: https://github.com/siriyun/siriyun.github.io
+  title: GitHub
+font:
+  enable: true
+  codes:
+    external: true
+    family: Inconsolata
+index_with_subtitle: true
+excerpt_description: false
+read_more_btn: false
+exturl: true
+note:
+  style: simple
+  icons: true
+  light_bg_offset: -3
+tabs:
+  transition:
+    tabs: true
+    labels: true
+pjax: true
+mediumzoom: true
+motion:
+  enable: true
+  async: true
+local_search:
+  enable: true
+  top_n_per_article: 1
+vendors:
+  internal: local
+  plugins: cdnjs

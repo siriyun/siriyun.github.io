@@ -1,0 +1,12 @@
+{% if page.collection %}
+  {% set series = collection_info(page) %}
+  {% if series %}
+    <nav class="collection-nav" aria-label="合集导航">
+      <a href="{{ url_for(series.path) }}"><i class="fa fa-layer-group"></i> {{ series.name | escape }}</a>
+      <span>第 {{ series.position }} / {{ series.total }} 篇</span>
+      {% if series.next %}
+        <div>合集下一篇 · <a href="{{ url_for(series.next.path) }}">{{ series.next.title | escape }}</a></div>
+      {% endif %}
+    </nav>
+  {% endif %}
+{% endif %}

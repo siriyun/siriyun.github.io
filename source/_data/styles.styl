@@ -1,0 +1,39 @@
+.site-author-image
+  background: white
+  background-clip: content-box
+
+.collection-nav, .post-body a.collection-card
+  margin: 1em 0
+  padding: .8em 1em
+  border: 1px solid var(--btn-default-bg)
+  border-radius: 6px
+
+.post-body a.collection-card
+  display: flex
+  align-items: center
+  justify-content: space-between
+  gap: 1em
+  &:hover
+    border-color: currentColor
+
+.collection-card span, .collection-nav span
+  white-space: nowrap
+  font-size: .9em
+  margin-left: .5em
+  color: var(--link-color)
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference)
+  .post-body a.collection-card
+    transition: transform .2s ease-out, border-color .2s
+    &:hover
+      transform: translateY(-3px)
+
+@media (prefers-reduced-motion: reduce)
+  .use-motion
+    .animated
+      animation: none !important
+    .menu-item, .sidebar-inner, .post-block, .post-header, .post-body, .collection-header, .pagination, .comments
+      visibility: inherit
+    .column, .site-brand-container .toggle, .site-title, .site-subtitle, .custom-logo-image, .footer
+      opacity: 1 !important
+      top: 0 !important
