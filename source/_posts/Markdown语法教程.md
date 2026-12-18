@@ -4,7 +4,7 @@ date: 2026-12-19 02:04:06
 collection:
 collection_order:
 categories:
-  - 实用教程
+  - 技术教程
 tags:
   - Markdown
 ---

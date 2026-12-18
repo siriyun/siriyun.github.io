@@ -4,7 +4,7 @@ date: 2026-12-19 03:30:03
 collection: 个人博客搭建记录
 collection_order: 3
 categories:
-  - 实用教程
+  - 技术教程
 tags:
   - Hexo
   - NexT
@@ -20,9 +20,9 @@ tags:
 
 本站部署在 [https://siriyun.github.io/](https://siriyun.github.io/)，网站根路径为 `/`。头像和文章配图都放在 `source/images/` 下，按用途分开管理。
 
-| 用途 | 仓库中的文件路径 | 网页中的访问路径 |
-| --- | --- | --- |
-| 侧栏头像 | `source/images/profile/avatar.png` | `/images/profile/avatar.png` |
+| 用途     | 仓库中的文件路径                         | 网页中的访问路径                   |
+| -------- | ---------------------------------------- | ---------------------------------- |
+| 侧栏头像 | `source/images/profile/avatar.png`       | `/images/profile/avatar.png`       |
 | 教程截图 | `source/images/posts/google-play/01.png` | `/images/posts/google-play/01.png` |
 
 每篇文章可以在 `posts/` 下使用一个独立目录。这样，即使两篇教程都把第一张截图命名为 `01.png`，文件也不会互相覆盖。删除文章时，还可以按目录检查哪些图片已不再使用。
@@ -113,11 +113,11 @@ git push origin main
 
 先在浏览器中直接访问图片地址。例如，检查头像时打开 `https://siriyun.github.io/images/profile/avatar.png`。
 
-| 现象 | 检查方法 |
-| --- | --- |
-| 图片地址返回 404 | 检查图片是否已提交到 `main`，部署是否完成，以及路径中是否多写了 `source/` |
-| 图片能单独打开，正文中却不显示 | 对照实际地址检查 Markdown 中的路径，确认方括号前有英文感叹号 `!` |
-| Windows 本地正常，发布后图片丢失 | 逐字核对目录、文件名和扩展名的大小写，例如 `01.PNG` 和 `01.png` |
-| 同名替换后仍显示旧头像 | 确认部署成功后按 `Ctrl + F5` 强制刷新，必要时更换文件名并同步更新 `avatar.url` |
+| 现象                             | 检查方法                                                                       |
+| -------------------------------- | ------------------------------------------------------------------------------ |
+| 图片地址返回 404                 | 检查图片是否已提交到 `main`，部署是否完成，以及路径中是否多写了 `source/`      |
+| 图片能单独打开，正文中却不显示   | 对照实际地址检查 Markdown 中的路径，确认方括号前有英文感叹号 `!`               |
+| Windows 本地正常，发布后图片丢失 | 逐字核对目录、文件名和扩展名的大小写，例如 `01.PNG` 和 `01.png`                |
+| 同名替换后仍显示旧头像           | 确认部署成功后按 `Ctrl + F5` 强制刷新，必要时更换文件名并同步更新 `avatar.url` |
 
 本文采用 Hexo 的全局资源文件夹方案，无需开启 `post_asset_folder`。其他图片管理方式可参考 [Hexo 官方文档《资源文件夹》](https://hexo.io/zh-cn/docs/asset-folders)。

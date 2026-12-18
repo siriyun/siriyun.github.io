@@ -4,7 +4,7 @@ date: 2026-12-19 03:23:55
 collection: 个人博客搭建记录
 collection_order: 2
 categories:
-  - 实用教程
+  - 技术教程
 tags:
   - Hexo
   - GitHub Pages
