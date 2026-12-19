@@ -24,6 +24,7 @@ avatar:
   url: /images/profile/avatar.png
   rounded: true
 toc:
+  number: false
   wrap: true
 footer:
   icon:
