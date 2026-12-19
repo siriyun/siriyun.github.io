@@ -11,44 +11,36 @@ tags:
   - GitHub Actions
   - Git
 ---
-用 Hexo 把 Markdown 文章生成网页，再让 GitHub Actions 在每次推送代码后自动构建，最后交给 GitHub Pages 托管。这样，平时写博客只需要一个编辑器和 Git。
 
-## 一、准备仓库和本地环境
+[本站](https://siriyun.github.io/)使用 Hexo 生成静态网页，采用 NexT 的 Gemini 布局。将 Markdown 文章推送到[源码仓库](https://github.com/siriyun/siriyun.github.io)的 `main` 分支后，GitHub Actions 自动构建站点，将 `public/` 目录发布到 GitHub Pages。
 
-我的 GitHub 用户名是 `siriyun`，所以我创建了一个名为 [siriyun.github.io](https://github.com/siriyun/siriyun.github.io) 的公开仓库。按 `用户名.github.io` 命名，博客就可以直接从 [https://siriyun.github.io](https://siriyun.github.io/) 访问。
+以下步骤适用于 Windows PowerShell，涵盖站点初始化、主题与搜索配置、合集导航和自动部署。
 
-准备在本地初始化 Hexo，可以先建一个空仓库，跳过 README、许可证和 `.gitignore`。
+## 一、创建站点
 
-需要 Node.js 环境和 Git 工具，若无则需下载，打开 PowerShell 检查版本，再安装 Hexo 命令行工具。
+在 GitHub 创建名为 `用户名.github.io` 的公开仓库。本站的用户名为 `siriyun`，对应的仓库名为 `siriyun.github.io`。新建仓库时跳过 README、许可证和 `.gitignore`，可避免本地和远程各自产生一次初始提交。
+
+安装 Git 和 Node.js 24，打开 PowerShell，在项目的上级目录执行以下命令。
 
 ```powershell
 node -v
 npm -v
 git --version
 npm install -g hexo-cli
-hexo version
-```
-
-## 二、在本地写第一篇文章
-
-在准备存放博客的目录下执行以下命令。
-
-```powershell
 hexo init my-blog
 Set-Location my-blog
 npm install
+npm install --save-exact hexo-theme-next@8.29.0
+npm install "hexo-generator-searchdb@^1.5.0"
 ```
 
-第一次打开项目，先关注这几个位置就够了。
+**已有博客源码时，跳过初始化和插件安装。** 进入包含 `package.json` 和 `package-lock.json` 的项目根目录，执行 `npm ci` 即可按锁文件安装依赖。本站当前使用 Hexo 8.1.2 和 NexT 8.29.0。
 
-| 路径                | 用途                                   |
-| ------------------- | -------------------------------------- |
-| `_config.yml`       | 设置站点名称、地址、语言和主题         |
-| `scaffolds/post.md` | 新建文章时使用的模板                   |
-| `source/_posts/`    | 存放博客文章                           |
-| `public/`           | 构建后生成的网页，下次构建时可能被覆盖 |
+## 二、配置 NexT 主题和本地搜索
 
-打开根目录的 `_config.yml`，找到对应字段并修改。下面是我博客的配置，照着做时记得替换作者和网址。
+### 站点配置
+
+编辑根目录的 [`_config.yml`](https://github.com/siriyun/siriyun.github.io/blob/main/_config.yml)。以下节选保留了本站的实际配置值。搭建其他站点时，替换站名、作者和网址，已有的同名字段直接修改。
 
 ```yaml
 title: Siri's Blog
@@ -57,250 +49,252 @@ language: zh-CN
 timezone: Asia/Shanghai
 url: https://siriyun.github.io
 root: /
+permalink: :year/:month/:day/:title/
+
+index_generator:
+  path: ''
+  per_page: 4
+  order_by: -date
+
+per_page: 5
+archive_generator:
+  per_page: 12
+
+theme: next
+
+search:
+  path: search.json
+  field: all
 ```
 
-我先保留了默认的 Landscape 主题，创建了一篇测试文章。
+`theme: next` 指定当前主题。首页按发布日期倒序排列，每页 4 篇，归档页每页 12 篇。文章地址包含发布日期和文件名，修改这两项可能导致原链接失效。
+
+### 主题配置
+
+在根目录创建 `_config.next.yml`，设置 Gemini 布局、深色模式和本地搜索。
+
+```yaml
+scheme: Gemini
+darkmode: true
+local_search:
+  enable: true
+  top_n_per_article: 1
+```
+
+搜索功能分两步完成。构建时，`hexo-generator-searchdb` 根据站点配置生成 `public/search.json`。访问页面时，NexT 根据 `local_search` 配置加载索引并展示结果。
+
+### 分类页和标签页
+
+新项目执行以下命令。已有对应文件时，直接修改文件头部。
 
 ```powershell
-npx hexo new "我的第一篇博客"
+npx hexo new page categories
+npx hexo new page tags
 ```
 
-打开 `source/_posts/我的第一篇博客.md`，保留顶部自动生成的日期，在第二个 `---` 下面写正文。文件开头两条横线之间的配置叫 Front Matter，标题、分类和标签都写在这里。
+将 `source/categories/index.md` 的头部设为以下内容。
+
+```yaml
+---
+title: 分类
+type: categories
+---
+```
+
+`source/tags/index.md` 使用对应的标签页类型。
+
+```yaml
+---
+title: 标签
+type: tags
+---
+```
+
+归档页由 `hexo-generator-archive` 自动生成，无需创建 `source/archives/index.md`。
+
+## 三、添加合集导航
+
+本站把同一系列的文章按阅读顺序编排在[合集](/collections/)中。分类用于按主题查找文章，合集则可以指定先读哪一篇。
+
+要在新项目中启用这项功能，从本站仓库复制以下文件到相同路径。
+
+| 文件 | 作用 |
+| --- | --- |
+| [`scripts/collections.js`](https://github.com/siriyun/siriyun.github.io/blob/main/scripts/collections.js) | 生成合集首页和各合集目录，计算文章顺序 |
+| [`source/_data/collection.njk`](https://github.com/siriyun/siriyun.github.io/blob/main/source/_data/collection.njk) | 在文末显示合集名称、阅读进度和下一篇链接 |
+| [`source/_data/styles.styl`](https://github.com/siriyun/siriyun.github.io/blob/main/source/_data/styles.styl) | 设置合集卡片和文末导航样式 |
+| [`scaffolds/post.md`](https://github.com/siriyun/siriyun.github.io/blob/main/scaffolds/post.md) | 在新文章模板中预留合集名称和序号 |
+
+在 `_config.next.yml` 中添加导航菜单、样式和文末模板。已有同名配置时，合并对应字段。
+
+```yaml
+menu:
+  home: / || fa fa-bell
+  合集: /collections/ || fa fa-layer-group
+  categories: /categories/ || fa fa-book
+  tags: /tags/ || fa fa-flask
+  archives: /archives/ || fa fa-archive
+menu_settings:
+  icons: true
+  badges: true
+
+custom_file_path:
+  style: source/_data/styles.styl
+  postBodyEnd: source/_data/collection.njk
+```
+
+本站的[完整主题配置](https://github.com/siriyun/siriyun.github.io/blob/main/_config.next.yml)还引用了 `source/_data/variables.styl`、`source/_data/footer.njk` 和头像文件 `source/images/profile/avatar.png`。复用整份配置时，需同时准备这些文件，并将 `social.GitHub`、`post_edit.url` 和 `github_banner.permalink` 改为目标账号和仓库的地址。
+
+## 四、创建文章并验证构建
+
+在项目根目录创建文章。
+
+```powershell
+npx hexo new "本地预览指南"
+```
+
+打开 `source/_posts/本地预览指南.md`，保留模板生成的日期，填写合集、顺序和标签，手动补充 `categories`。两行 `---` 之间是文章元数据（Front Matter），下方是正文。
 
 ```markdown
 ---
-title: 我的第一篇博客
-date: 2026-12-18 20:00:00
+title: 本地预览指南
+date: 2026-12-19 10:00:00
+collection: Hexo 使用指南
+collection_order: 1
 categories:
-  - 个人记录
+  - 技术教程
 tags:
   - Hexo
+  - NexT
 ---
 
-## 关于这个博客
+## 启动预览服务
 
-今天把博客跑起来了。第一篇就从记录搭建过程开始。
+在项目根目录执行 `npm run server`，打开 http://localhost:4000/ 查看首页。
 ```
 
-运行 `npx hexo server`，打开 [本地预览](http://localhost:4000/)，点进文章检查标题和正文。看完按 `Ctrl + C` 停止服务。
+`collection` 相同的文章归入同一合集，按 `collection_order` 从小到大排列。未填写序号的文章排在最后，同序号按发布时间从早到晚排列。独立文章可留空这两个字段。
 
-## 三、第一次提交就遇到了 Git 报错
-
-### 1. 当前目录没有 Git 仓库
-
-我在 `my-blog` 里连续执行了 `git status`、`git add .` 和 `git commit`，得到的都是同一句话。
-
-```text
-fatal: not a git repository (or any of the parent directories): .git
-```
-
-这时 Hexo 已经能正常预览了，但目录里还没有 `.git`。确认当前目录能看到 `_config.yml` 和 `package.json` 后，我初始化了 Git 仓库，并关联到 GitHub。
+执行 [`package.json`](https://github.com/siriyun/siriyun.github.io/blob/main/package.json) 中定义的构建和预览命令。
 
 ```powershell
-git init
-git branch -M main
-git remote add origin https://github.com/siriyun/siriyun.github.io.git
+npm run build
+npm run server
+```
+
+打开 [本地首页](http://localhost:4000/)，按以下顺序检查。
+
+1. 打开文章，确认标题、代码块和目录显示正常。
+2. 在分类页查找“技术教程”，在标签页查找“Hexo”，确认两处都能进入文章。
+3. 在合集页打开“Hexo 使用指南”，确认文章排在第一位。只有一篇时，文末不显示下一篇链接。
+4. 搜索“本地预览指南”。若搜索入口可见但没有结果，先检查 `public/search.json` 是否包含文章标题。
+
+按 `Ctrl + C` 停止预览。修改主题或生成脚本后若仍看到旧页面，可先执行 `npm run clean`，再重新构建。
+
+## 五、配置 GitHub Pages 自动部署
+
+在仓库的 **Settings → Pages → Build and deployment** 中，将 **Source** 设为 **GitHub Actions**。打开本站的 [`pages.yml`](https://github.com/siriyun/siriyun.github.io/blob/main/.github/workflows/pages.yml)，复制完整内容并保存到新项目的 `.github/workflows/pages.yml`。
+
+工作流由推送到 `main` 分支的事件触发，依次执行两个任务。
+
+| 任务 | 执行内容 |
+| --- | --- |
+| `build` | 下载源码，配置 Node.js 24，恢复依赖缓存，执行 `npm install` 和 `npm run build`，上传 `./public` |
+| `deploy` | 等待构建成功，使用 `actions/deploy-pages@v4` 将构建产物发布到 GitHub Pages |
+
+首次提交前，打开 [GitHub 邮箱设置](https://github.com/settings/emails)，复制账号对应的 `noreply` 邮箱。将下方的用户名、邮箱和仓库地址替换为实际值。已克隆的仓库可跳过初始化和关联远程仓库的步骤。
+
+```powershell
+git init -b main
+git remote add origin https://github.com/用户名/用户名.github.io.git
+git config user.name "用户名"
+git config user.email "数字ID+用户名@users.noreply.github.com"
 git remote -v
-```
-
-有一步我当时做晚了，建议放在第一次提交之前。打开 GitHub 的 [Settings → Emails](https://github.com/settings/emails)，复制自己账号对应的 `noreply` 邮箱，替换下面的示例。这里的设置只对当前仓库生效。
-
-```powershell
-git config user.name "你的 GitHub 用户名"
-git config user.email "你的数字ID+用户名@users.noreply.github.com"
-```
-
-检查 `.gitignore`，确认已经忽略 `node_modules/`、`public/` 和 `db.json`。再看一遍准备提交的文件清单，确认只有要公开的内容。
-
-```powershell
 git add .
-git status
-git commit -m "Initialize Hexo blog"
+git diff --cached --name-status
 ```
 
-### 2. 合并时突然进入了 Vim
+确认暂存清单包含 `package-lock.json`、工作流、主题配置、脚本和文章，且 `.gitignore` 已排除 `node_modules/`、`public/` 和 `db.json`。远程仓库为空时，直接提交并推送。
 
-如果远程仓库是空的，可以直接跳到下一节推送。我的本地和远程各有一次独立的初始提交，所以先执行了合并。
+```powershell
+git commit -m "初始化 Hexo 博客并配置 Pages 部署"
+git push -u origin main
+```
+
+在仓库的 **Actions → Pages** 中找到本次提交，确认 `build` 和 `deploy` 均成功，再打开部署地址检查首页和文章。后续更新只需将源码变更推送到 `main`，无需提交 `public/` 或执行 `hexo deploy`。
+
+## 六、首次推送常见问题
+
+### 当前目录没有 Git 仓库
+
+出现 `fatal: not a git repository` 时，先用 `Get-Location` 和 `Get-ChildItem -Force` 确认当前目录。新项目应在包含 `_config.yml` 和 `package.json` 的根目录执行 `git init -b main`。已有仓库应切回原项目目录。
+
+### 远程仓库已有初始提交
+
+如果创建仓库时生成了 README，且本地也已独立完成首次提交，先用 `git remote -v` 核对仓库地址。确认两段独立历史都要保留后，再执行一次合并。
 
 ```powershell
 git pull origin main --allow-unrelated-histories --no-rebase
 ```
 
-终端突然出现了一行 `Merge branch 'main' ...`，下面还有一大段以 `#` 开头的文字。这是 Git 打开了 Vim，让我确认合并提交的说明。保留默认内容，按 `Esc`，输入 `:wq`，再按回车，就能保存并退出。
+若 Git 打开 Vim 确认合并说明，按 `Esc`，输入 `:wq` 并回车。合并完成后执行 `git push -u origin main`。
 
-我中途又执行了一次 `git pull`，结果收到了新的提示。
+### 上一次合并尚未结束
 
-```text
-error: You have not concluded your merge (MERGE_HEAD exists).
-```
+出现 `MERGE_HEAD exists` 时，先执行 `git status`。逐个解决冲突，用 `git add` 暂存已处理的文件。确认没有未解决的冲突且 Git 仍提示正在合并时，执行 `git commit --no-edit` 完成合并，再推送。
 
-这句话的意思是上一次合并还没结束。先用 `git status` 查看进度。如果有冲突，打开对应文件，整理好需要保留的内容，删除冲突标记，再用 `git add 文件名` 标记已解决。确认所有冲突都处理完、Git 仍提示正在合并时，执行以下命令完成提交。
+### HTTPS 身份认证失败
 
-```powershell
-git commit --no-edit
-git status
-```
+出现 `Invalid username or token` 时，检查当前登录的账号是否有仓库写入权限。使用 Git Credential Manager 时，按终端提示在浏览器中完成授权。若终端要求输入 HTTPS 密码，使用具有目标仓库写入权限的个人访问令牌，避免将令牌写入仓库地址或配置文件。
 
-后来我再拉取时，终端显示 `Already up to date.`，这才继续推送。
+### GH007 阻止公开私人邮箱
 
-## 四、同一条推送命令，两种失败原因
-
-### 1. 浏览器登录解决了身份认证问题
-
-```powershell
-git push -u origin main
-```
-
-第一次推送，GitHub 返回了这两行。
-
-```text
-remote: Invalid username or token. Password authentication is not supported for Git operations.
-fatal: Authentication failed
-```
-
-我用的是 HTTPS 仓库地址。再次推送时，终端提示 `please complete authentication in your browser...`。我在浏览器里登录 GitHub 并完成授权，回到终端，已经能看到 Git 开始打包和上传文件了。
-
-### 2. 登录成功后，推送又被 GH007 拒绝
-
-这次进度已经到了 `Writing objects: 100%`，最后却出现了另一条错误。
-
-```text
-remote: error: GH007: Your push would publish a private email address.
-! [remote rejected] main -> main (push declined due to email privacy restrictions)
-```
-
-浏览器登录解决了“谁在推送”的问题。提交记录里还写着“作者用了哪个邮箱”。我之前的本地提交带着私人邮箱，触发了 GitHub 的邮箱隐私保护。
-
-我保留了隐私保护，按第三节的方法配置好 `noreply` 邮箱，再对比当前配置和最近一次提交。
+`GH007: Your push would publish a private email address` 表示待推送的提交含有受保护的邮箱。先按第五节配置 `noreply` 邮箱，再对比当前配置和最近一次提交的作者、提交者邮箱。
 
 ```powershell
 git config user.email
-git log -1 --format="%an <%ae>"
+git log -1 --format="%h %ae %ce"
 ```
 
-**修改 Git 配置只会影响之后创建的提交。** 即使下一次提交用了新邮箱，之前准备一起推送的提交里仍然可能留着旧邮箱。
+**修改 Git 配置不会更新已有提交。** 如果仅最近一次未推送的提交需要修正，且该提交由当前用户创建、暂存区为空，可重新写入作者信息后再核对。
 
-当时我只有几个尚未推送的初始化提交，远程 `main` 已经合并到本地，工作区也是干净的。我决定把本地新增内容整理成一次提交。先检查状态，更新远程分支信息，再查看即将重新整理的提交。
+```powershell
+git commit --amend --reset-author --no-edit
+git log -1 --format="%h %ae %ce"
+```
+
+若多次本地提交使用了旧邮箱，且远程已有 `main` 分支，先检查待推送的提交和分支关系。
 
 ```powershell
 git status
 git fetch origin
-git log --oneline origin/main..HEAD
+git log --format="%h %ae %ce" origin/main..HEAD
 git merge-base --is-ancestor origin/main HEAD
 $LASTEXITCODE
 ```
 
-最后输出 `0` 表示当前分支已经包含远程 `main` 的历史。如果工作区有未提交的修改、远程有尚未合并的更新，或者需要保留每次提交的历史，就先停在这里。下面这组命令只适合我当时的情况。
+将多次提交合并为一次前，需同时满足三个条件。
+
+- 当前分支为 `main`，工作区和暂存区干净。
+- `$LASTEXITCODE` 为 `0`，说明本地已包含远程 `main` 的全部历史。
+- 待推送的提交均由当前用户创建，尚未共享，且无需保留各次提交记录。
+
+先创建本地备份，备份成功后再重置分支。
 
 ```powershell
 git branch backup-before-email-fix
-git reset --soft origin/main
-git diff --cached --stat
+if ($LASTEXITCODE -eq 0) {
+    git reset --soft origin/main
+    git diff --cached --stat
+}
 ```
 
-第一条命令给旧记录留了一个本地备份。第二条把当前分支退回远程 `main` 所在的提交，同时保留暂存区和工作区。这样，博客文件还在，新增内容也已经暂存好了。核对变更清单后，重新提交并推送。
+`--soft` 将本地分支指向 `origin/main`，保留工作区和暂存区。确认重置成功、暂存内容正确后，重新提交并检查邮箱。
 
 ```powershell
-git commit -m "Initialize Hexo blog"
-git log -1 --format="%an <%ae>"
-git push -u origin main
+git commit -m "初始化 Hexo 博客"
+git log -1 --format="%h %ae %ce"
 ```
 
-这次我确认作者邮箱以 `@users.noreply.github.com` 结尾，终于看到了这两行。
-
-```text
-3d6bbdf..25a1727  main -> main
-branch 'main' set up to track 'origin/main'.
-```
-
-到这里，博客源码已经推送成功。备份分支里仍然有旧邮箱，我只把它留在本地。
-
-## 五、让 GitHub Actions 自动发布博客
-
-源码推上去后，还差一步才能让读者看到网页。进入仓库的 **Settings → Pages**，在 **Build and deployment** 下把 **Source** 设为 **GitHub Actions**。
-
-接着在项目根目录创建 `.github/workflows/pages.yml`。这是我搭建博客时使用的工作流。
-
-```yaml
-name: Pages
-on:
-  push:
-    branches:
-      - main
-jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          token: ${{ secrets.GITHUB_TOKEN }}
-          submodules: recursive
-      - name: Use Node.js 24
-        uses: actions/setup-node@v4
-        with:
-          node-version: "24"
-      - name: Cache NPM dependencies
-        uses: actions/cache@v4
-        with:
-          path: node_modules
-          key: ${{ runner.OS }}-npm-cache
-          restore-keys: |
-            ${{ runner.OS }}-npm-cache
-      - name: Install Dependencies
-        run: npm install
-      - name: Build
-        run: npm run build
-      - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: ./public
-  deploy:
-    needs: build
-    permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
-    steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
-```
-
-这里有两个关键位置。`branches` 决定哪些推送会触发构建，我用的是 `main`。`path: ./public` 指定了要上传的网页目录，正好对应 Hexo 的构建输出。
-
-提交之前，我先在本地跑了一遍构建。
-
-```powershell
-npm run build
-git add .github/workflows/pages.yml
-git commit -m "Configure GitHub Pages deployment"
-git push
-```
-
-推送后打开仓库的 [Actions 页面](https://github.com/siriyun/siriyun.github.io/actions)，找到这次提交对应的 Pages 任务。先看 `build` 是否成功，再看 `deploy`。两步都通过后，打开 [博客首页](https://siriyun.github.io/)，点进文章，检查正文和样式是否正常。
-
-## 六、以后怎么发一篇新文章
-
-第一次搭建需要处理仓库、登录和部署。以后写文章，我只需要在 `my-blog` 目录里新建一篇 Markdown 文件。
-
-```powershell
-npx hexo new "第二篇博客"
-```
-
-编辑 `source/_posts/第二篇博客.md`，写完运行 `npx hexo server` 预览。确认没问题后按 `Ctrl + C`，再执行以下命令。
-
-```powershell
-git add "source/_posts/第二篇博客.md"
-git commit -m "新增第二篇博客"
-git push
-```
-
-如果文章配了本地图片，记得把图片一起提交。否则本地预览能看到，发布后读者却看不到。
-
-这次搭博客给我留下印象最深的，是那行 `Writing objects: 100%`。当时我以为已经成功了，再往下看才发现推送被拒绝。现在每次发完文章，我都会看一眼终端最后几行，再去 Actions 确认部署结果。
-
-参考文档：[Hexo 部署到 GitHub Pages](https://hexo.io/zh-cn/docs/github-pages)
+确认作者和提交者邮箱均正确后，执行 `git push -u origin main`。备份分支仍含旧邮箱，仅保留在本地。
 
