@@ -34,7 +34,7 @@ tags:
 
 <img src="/images/posts/google-play/3.jpg"  width="150">
 
-> 4.输入卡号，绑定自己的银联卡即可，点击 **?** 可以查看支持的银行机构
+> 4.输入卡号，绑定自己的银联卡即可，点击 **?** 可以查看支持的银行机构，电话号+86就可以
 
 <div style="display: flex;">
 <img src="/images/posts/google-play/4-1.jpg"  width="150">
