@@ -1,6 +1,6 @@
 ---
 title: 用 Hexo 和 GitHub Pages 搭建个人博客
-date: 2026-12-18 23:46:11
+date: 2026-12-19 23:46:11
 collection: 个人博客搭建记录
 collection_order: 1
 categories:
@@ -20,11 +20,11 @@ tags:
 
 登录 GitHub，点击右上角的 **+ → New repository**，将仓库名称设为 `用户名.github.io`。这里使用 GitHub 登录名。将下表中的“用户名”替换为自己的 GitHub 登录名。
 
-| 用途 | 地址示例 |
-| --- | --- |
-| 查看源码 | `https://github.com/用户名/用户名.github.io` |
+| 用途            | 地址示例                                         |
+| --------------- | ------------------------------------------------ |
+| 查看源码        | `https://github.com/用户名/用户名.github.io`     |
 | 通过 HTTPS 推送 | `https://github.com/用户名/用户名.github.io.git` |
-| 阅读博客 | `https://用户名.github.io/` |
+| 阅读博客        | `https://用户名.github.io/`                      |
 
 选择 **Public**，跳过 README、`.gitignore` 和许可证，点击 **Create repository**。复制仓库首页显示的 HTTPS 地址，第四步会用到。
 
@@ -234,10 +234,10 @@ git push
 
 这次推送会触发第一次部署。打开仓库的 **Actions → Pages**，点击与刚才提交对应的运行记录，依次检查两个任务。
 
-| 任务 | 成功后完成的工作 | 失败时先检查 |
-| --- | --- | --- |
-| `build` | 安装依赖，执行 `npm run build`，上传 `public/` 中的网页 | 查看报错步骤，核对 Node.js 版本、依赖和本地构建结果 |
-| `deploy` | 将构建产物发布到 GitHub Pages | 核对 Pages 的发布方式和工作流中的 `permissions` |
+| 任务     | 成功后完成的工作                                        | 失败时先检查                                        |
+| -------- | ------------------------------------------------------- | --------------------------------------------------- |
+| `build`  | 安装依赖，执行 `npm run build`，上传 `public/` 中的网页 | 查看报错步骤，核对 Node.js 版本、依赖和本地构建结果 |
+| `deploy` | 将构建产物发布到 GitHub Pages                           | 核对 Pages 的发布方式和工作流中的 `permissions`     |
 
 如果 Actions 里没有运行记录，先检查 `pages.yml` 是否已推送到 `main` 分支的 `.github/workflows/` 目录，再确认 `branches` 中的分支名拼写正确。
 
