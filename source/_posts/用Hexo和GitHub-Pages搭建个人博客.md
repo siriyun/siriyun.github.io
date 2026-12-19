@@ -11,20 +11,15 @@ tags:
   - GitHub Actions
   - Git
 ---
-
-第一次想在 GitHub 上写博客，我先找到了 GitHub Blog，翻了半天也没找到写文章的入口。后来才弄明白，GitHub Blog 是官方发布消息的地方，搭个人网站要用的是 **GitHub Pages**。
-
-我用 Hexo 把 Markdown 文章生成网页，再让 GitHub Actions 在每次推送代码后自动构建，最后交给 GitHub Pages 托管。这样，平时写博客只需要一个编辑器和 Git。
-
-整个过程中，最费时间的是第一次把代码推上去。尤其是最后一次报错，明明已经在浏览器里登录成功了，GitHub 还是拒绝了我的提交。
+用 Hexo 把 Markdown 文章生成网页，再让 GitHub Actions 在每次推送代码后自动构建，最后交给 GitHub Pages 托管。这样，平时写博客只需要一个编辑器和 Git。
 
 ## 一、准备仓库和本地环境
 
 我的 GitHub 用户名是 `siriyun`，所以我创建了一个名为 [siriyun.github.io](https://github.com/siriyun/siriyun.github.io) 的公开仓库。按 `用户名.github.io` 命名，博客就可以直接从 [https://siriyun.github.io](https://siriyun.github.io/) 访问。
 
-如果你也准备在本地初始化 Hexo，可以先建一个空仓库，跳过 README、许可证和 `.gitignore`。我当时的远程仓库已经有了一次提交，后面就多了一步合并。
+准备在本地初始化 Hexo，可以先建一个空仓库，跳过 README、许可证和 `.gitignore`。
 
-我用的是 Windows。安装好 Node.js 和 Git 后，打开 PowerShell 检查版本，再安装 Hexo 命令行工具。
+需要 Node.js 环境和 Git 工具，若无则需下载，打开 PowerShell 检查版本，再安装 Hexo 命令行工具。
 
 ```powershell
 node -v
