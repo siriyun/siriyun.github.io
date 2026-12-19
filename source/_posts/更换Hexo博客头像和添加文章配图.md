@@ -18,7 +18,7 @@ tags:
 
 ## 一、区分图片的存放位置和访问路径
 
-本站部署在 [https://siriyun.github.io/](https://siriyun.github.io/)，网站根路径为 `/`。头像和文章配图都放在 `source/images/` 下，按用途分开管理。
+本文以 GitHub Pages 个人站点为例，网站根路径为 `/`。头像和文章配图都放在 `source/images/` 下，按用途分开管理。
 
 | 用途     | 仓库中的文件路径                         | 网页中的访问路径                   |
 | -------- | ---------------------------------------- | ---------------------------------- |
@@ -83,7 +83,7 @@ avatar:
 
 ### 通过 GitHub 网页上传
 
-1. 打开[博客源码仓库](https://github.com/siriyun/siriyun.github.io)，进入 `main` 分支的 `source/images/` 目录。
+1. 打开自己的博客源码仓库，进入 `main` 分支的 `source/images/` 目录。
 2. 更换头像时进入 `profile/`，添加教程截图时进入 `posts/google-play/`。如果截图目录尚未创建，可在 `source/` 下选择 `Add file → Create new file`，输入 `images/posts/google-play/.gitkeep` 并提交空文件。
 3. 在目标目录中选择 `Add file → Upload files`，上传图片并点击 `Commit changes`。
 4. 图片提交后，再编辑相应的主题配置或文章。先上传图片，可以避免新文章发布时引用尚不存在的文件。
@@ -107,11 +107,11 @@ git commit -m "为 Google Play 绑定银联教程添加截图"
 git push origin main
 ```
 
-两种方式都会在 `main` 分支更新后触发自动部署。打开 [GitHub Actions](https://github.com/siriyun/siriyun.github.io/actions)，确认对应提交的 `build` 和 `deploy` 均已成功，再访问线上文章。
+两种方式都会在 `main` 分支更新后触发自动部署。打开 仓库的 **Actions** 页面，确认对应提交的 `build` 和 `deploy` 均已成功，再访问线上文章。
 
 ## 五、图片无法显示时如何排查
 
-先在浏览器中直接访问图片地址。例如，检查头像时打开 `https://siriyun.github.io/images/profile/avatar.png`。
+先在浏览器中直接访问图片地址。例如，检查头像时打开 [头像图片](/images/profile/avatar.png)。
 
 | 现象                             | 检查方法                                                                       |
 | -------------------------------- | ------------------------------------------------------------------------------ |

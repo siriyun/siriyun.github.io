@@ -3,7 +3,6 @@ scheme: Gemini
 darkmode: true
 custom_file_path:
   variable: source/_data/variables.styl
-  footer: source/_data/footer.njk
   style: source/_data/styles.styl
   postBodyEnd: source/_data/collection.njk
 
@@ -24,12 +23,6 @@ sidebar:
 avatar:
   url: /images/profile/avatar.png
   rounded: true
-social:
-  GitHub: https://github.com/siriyun || fab fa-github
-social_icons:
-  enable: true
-  icons_only: true
-  transition: true
 toc:
   wrap: true
 footer:
@@ -41,8 +34,7 @@ post_meta:
   updated_at:
     enable: false
 post_edit:
-  enable: true
-  url: https://github.com/siriyun/siriyun.github.io/edit/main/source/
+  enable: false
 mobile_layout_economy: true
 codeblock:
   theme:
@@ -56,9 +48,7 @@ back2top:
   sidebar: false
   scrollpercent: true
 github_banner:
-  enable: true
-  permalink: https://github.com/siriyun/siriyun.github.io
-  title: GitHub
+  enable: false
 font:
   enable: true
   codes:

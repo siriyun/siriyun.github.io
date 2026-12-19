@@ -18,13 +18,13 @@ tags:
 
 ## 一、创建 GitHub 仓库
 
-登录 GitHub，点击右上角的 **+ → New repository**，将仓库名称设为 `用户名.github.io`。这里使用 GitHub 登录名。以本站为例，三个地址分别用于管理代码、推送代码和访问博客。
+登录 GitHub，点击右上角的 **+ → New repository**，将仓库名称设为 `用户名.github.io`。这里使用 GitHub 登录名。将下表中的“用户名”替换为自己的 GitHub 登录名。
 
-| 用途 | 本站示例 |
+| 用途 | 地址示例 |
 | --- | --- |
-| 查看源码 | [github.com/siriyun/siriyun.github.io](https://github.com/siriyun/siriyun.github.io) |
-| 通过 HTTPS 推送 | `https://github.com/siriyun/siriyun.github.io.git` |
-| 阅读博客 | [https://siriyun.github.io/](https://siriyun.github.io/) |
+| 查看源码 | `https://github.com/用户名/用户名.github.io` |
+| 通过 HTTPS 推送 | `https://github.com/用户名/用户名.github.io.git` |
+| 阅读博客 | `https://用户名.github.io/` |
 
 选择 **Public**，跳过 README、`.gitignore` 和许可证，点击 **Create repository**。复制仓库首页显示的 HTTPS 地址，第四步会用到。
 
@@ -56,14 +56,14 @@ npm install
 
 ## 三、写一篇文章，在本地验证
 
-打开根目录的 `_config.yml`，找到以下字段并修改。下面使用本站的实际配置，搭建时替换站名、作者和网址。
+打开根目录的 `_config.yml`，找到以下字段并修改。将示例中的站名、作者和网址换成自己的信息。
 
 ```yaml
 title: Siri's Blog
-author: siriyun
+author: Siri
 language: zh-CN
 timezone: Asia/Shanghai
-url: https://siriyun.github.io
+url: https://用户名.github.io
 root: /
 ```
 
@@ -174,7 +174,7 @@ New-Item -ItemType Directory -Force -Path .github/workflows
 New-Item -ItemType File -Path .github/workflows/pages.yml
 ```
 
-打开 `.github/workflows/pages.yml`，写入以下内容。它与[本站实际使用的工作流](https://github.com/siriyun/siriyun.github.io/blob/main/.github/workflows/pages.yml)一致。`branches` 对应源码分支，`node-version` 对应第二步记下的 Node.js 主版本号。
+打开 `.github/workflows/pages.yml`，写入以下内容。`branches` 对应源码分支，`node-version` 对应第二步记下的 Node.js 主版本号。
 
 ```yaml
 name: Pages
@@ -330,5 +330,5 @@ git log -1 --format="%an <%ae>"
 branch 'main' set up to track 'origin/main'.
 ```
 
-其中 `3d6bbdf` 是远程仓库原有的 README 提交，`25a1727` 是[首次推送成功的博客源码](https://github.com/siriyun/siriyun.github.io/commit/25a1727)。备份分支仍含旧邮箱，仅保留在本地。
+其中 `3d6bbdf` 是远程仓库原有的 README 提交，`25a1727` 是首次推送成功的博客源码提交。备份分支仍含旧邮箱，仅保留在本地。
 

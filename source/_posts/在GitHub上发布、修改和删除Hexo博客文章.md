@@ -18,14 +18,14 @@ tags:
 
 ## 一、在 GitHub 上删除文章
 
-1. 打开博客源码仓库，切换到 `main` 分支，进入 [source/_posts](https://github.com/siriyun/siriyun.github.io/tree/main/source/_posts) 目录。
+1. 打开博客源码仓库，切换到 `main` 分支，进入 `source/_posts` 目录。
 2. 打开 `hello-world.md`，核对文件开头的 `title` 和正文。文章标题与文件名可能不同。
 3. 展开文件右上角的 `…` 菜单，选择 `Delete file`。
 4. 填写提交说明，例如“删除默认的 Hello World 文章”，选择直接提交到 `main`，点击 `Commit changes`。
 
 如果仓库要求通过拉取请求（Pull Request）修改主分支，先将删除操作提交到新分支，再创建拉取请求。合并到 `main` 后，本站才会开始部署。
 
-打开仓库的 [Actions 页面](https://github.com/siriyun/siriyun.github.io/actions)，找到与本次提交对应的 `Pages` 运行记录。确认 `build` 和 `deploy` 都成功后，查看博客归档，再访问原文链接，检查旧页面是否已下线。
+打开仓库的 **Actions** 页面，找到与本次提交对应的 `Pages` 运行记录。确认 `build` 和 `deploy` 都成功后，查看博客归档，再访问原文链接，检查旧页面是否已下线。
 
 **为什么只删 `public/` 里的网页没有用？** Hexo 每次构建都会读取文章源文件。只要 Markdown 文件还在 `source/_posts/` 中，下次构建就能重新生成对应的网页。
 

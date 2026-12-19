@@ -4,15 +4,6 @@ const { escapeHTML, slugize, url_for } = require('hexo-util');
 const navigation = new Map();
 let collectionCount = 0;
 
-// Generated collection pages have no source file to edit on GitHub.
-hexo.once('ready', () => {
-  const edit = hexo.extend.helper.get('post_edit');
-  if (!edit) return;
-  hexo.extend.helper.register('post_edit', function (source) {
-    return source ? edit.call(this, source) : '';
-  });
-});
-
 // NexT only adds badges to its built-in archive, category and tag menus.
 hexo.extend.filter.register('after_render:html', html => {
   if (!hexo.theme.config.menu_settings?.badges) return html;
